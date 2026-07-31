@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}Warden Panel — HostelHub{% endblock %}
+{% block content %}
+<h1 class="section-title">🧑‍💼 Warden Panel</h1>
+<p class="section-sub">Review and approve hostel visitor requests.</p>
+
+<div class="stat-row">
+  <div class="stat-box"><div class="num">{{ stats.total_students }}</div><div class="label">Registered Students</div></div>
+  <div class="stat-box"><div class="num">{{ stats.pending_visitors }}</div><div class="label">Pending Visitor Requests</div></div>
+  <div class="stat-box"><div class="num">{{ stats.open_parcels }}</div><div class="label">Open Parcel Requests</div></div>
+  <div class="stat-box"><div class="num">{{ stats.delivered_parcels }}</div><div class="label">Parcels Delivered</div></div>
+</div>
+
+<div class="card">
+  <h2>⏳ Pending Approvals</h2>
+  {% if pending %}
+    {% for v in pending %}
+      <div class="item">
+        <div class="item-info">
+          <h4>{{ v.visitor_name }} ({{ v.relation }}) — for {{ v.student_name }}, Room {{ v.room_no }}</h4>
+          <p>Expected: {{ v.expected_time }}{% if v.purpose %} · {{ v.purpose }}{% endif %}</p>
+        </div>
+        <div class="item-actions">
+          <form method="POST" action="{{ url_for('warden_decide', req_id=v.id) }}">
+            <input type="hidden" name="decision" value="approved">
+            <button class="btn-sm btn-accept" type="submit">Approve</button>
+          </form>
+          <form method="POST" action="{{ url_for('warden_decide', req_id=v.id) }}">
+            <input type="hidden" name="decision" value="declined">
+            <button class="btn-sm btn-decline" type="submit">Decline</button>
+          </form>
+        </div>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">✅</span>No pending visitor requests. All caught up!</div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h2>Recently Decided</h2>
+  {% if decided %}
+    {% for v in decided %}
+      <div class="item">
+        <div class="item-info">
+          <h4>{{ v.visitor_name }} — for {{ v.student_name }}, Room {{ v.room_no }}</h4>
+          <p>Decided {{ v.decided_at }}</p>
+        </div>
+        <span class="status status-{{ v.status }}">{{ v.status }}</span>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">🗂️</span>No decisions yet.</div>
+  {% endif %}
+  <a href="{{ url_for('warden_activity') }}" class="btn btn-outline" style="margin-top:10px;display:inline-block;">View Full Activity Log</a>
+</div>
+{% endblock %}

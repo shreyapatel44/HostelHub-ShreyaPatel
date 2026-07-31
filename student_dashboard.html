@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — HostelHub{% endblock %}
+{% block content %}
+
+<h1 style="font-size:26px;font-weight:800;margin-bottom:4px;">Hi {{ current_user.name.split(' ')[0] }} 👋</h1>
+<p class="section-sub">Room {{ current_user.room_no or '—' }} · Hostel ID {{ current_user.hostel_id }}</p>
+
+<div class="stat-row">
+  <div class="stat-box"><div class="num">{{ current_user.points }}</div><div class="label">Reward Points</div></div>
+  <div class="stat-box"><div class="num">{{ my_open_requests|length }}</div><div class="label">My Active Parcel Requests</div></div>
+  <div class="stat-box"><div class="num">{{ my_visitor_requests|length }}</div><div class="label">Recent Visitor Requests</div></div>
+  <div class="stat-box"><div class="num">{{ points_today }}/{{ daily_cap }}</div><div class="label">Points Earned Today</div></div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>📦 Your Parcel Requests</h2>
+    <p class="section-sub" style="margin-bottom:10px;">Requests you've posted for someone to receive.</p>
+    {% if my_open_requests %}
+      {% for r in my_open_requests %}
+        <div class="item">
+          <div class="item-info">
+            <h4>{{ r.description }}</h4>
+            <p>{{ r.courier or 'Courier not specified' }} · posted {{ r.created_at }}</p>
+          </div>
+          <span class="status status-{{ r.status }}">{{ r.status }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><span class="emoji">📭</span>No active parcel requests.</div>
+    {% endif %}
+    <a href="{{ url_for('parcel_new') }}" class="btn btn-primary" style="margin-top:10px;display:inline-block;">+ New Parcel Request</a>
+  </div>
+
+  <div class="card">
+    <h2>🤝 Help a Neighbor</h2>
+    <p class="section-sub" style="margin-bottom:10px;">Open requests you could accept and earn points.</p>
+    {% if available_to_help %}
+      {% for r in available_to_help %}
+        <div class="item">
+          <div class="item-info">
+            <h4>{{ r.description }}</h4>
+            <p>{{ r.owner_name }} · Room {{ r.owner_room }}</p>
+          </div>
+          <form method="POST" action="{{ url_for('parcel_accept', req_id=r.id) }}">
+            <button class="btn-sm btn-accept" type="submit">Accept</button>
+          </form>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><span class="emoji">✅</span>No open requests right now.</div>
+    {% endif %}
+    <a href="{{ url_for('parcel_list') }}" class="btn btn-outline" style="margin-top:10px;display:inline-block;">View All Parcels</a>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h2>🛂 Your Visitor Requests</h2>
+    {% if my_visitor_requests %}
+      {% for v in my_visitor_requests %}
+        <div class="item">
+          <div class="item-info">
+            <h4>{{ v.visitor_name }} ({{ v.relation }})</h4>
+            <p>Expected: {{ v.expected_time }}</p>
+          </div>
+          <span class="status status-{{ v.status }}">{{ v.status }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><span class="emoji">🚪</span>No visitor requests yet.</div>
+    {% endif %}
+    <a href="{{ url_for('visitor_new') }}" class="btn btn-primary" style="margin-top:10px;display:inline-block;">+ Request a Visitor</a>
+  </div>
+
+  <div class="card">
+    <h2>🔔 Recent Notifications</h2>
+    {% if notifications %}
+      {% for n in notifications %}
+        <div class="item"><div class="item-info"><p>{{ n.message }}</p><p style="margin-top:4px;">{{ n.created_at }}</p></div></div>
+      {% endfor %}
+    {% else %}
+      <div class="empty-state"><span class="emoji">🔕</span>Nothing new.</div>
+    {% endif %}
+    <a href="{{ url_for('notifications_page') }}" class="btn btn-outline" style="margin-top:10px;display:inline-block;">View All</a>
+  </div>
+</div>
+
+{% endblock %}

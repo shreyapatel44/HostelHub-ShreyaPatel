@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Request a Visitor — HostelHub{% endblock %}
+{% block content %}
+<div class="container-narrow">
+  <div class="auth-box">
+    <h2>Request Visitor Entry</h2>
+    <p class="sub">Submit details for the warden to review and approve.</p>
+
+    <form method="POST" action="{{ url_for('visitor_new') }}">
+      <div class="form-group">
+        <label>Visitor Name</label>
+        <input type="text" name="visitor_name" placeholder="e.g. Mrs. Patel" required>
+      </div>
+      <div class="form-group">
+        <label>Relation to You</label>
+        <input type="text" name="relation" placeholder="e.g. Mother, Uncle, Friend" required>
+      </div>
+      <div class="form-group">
+        <label>Expected Date & Time</label>
+        <input type="datetime-local" name="expected_time" required>
+      </div>
+      <div class="form-group">
+        <label>Purpose (optional)</label>
+        <textarea name="purpose" rows="3" placeholder="e.g. Dropping off documents"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" style="width:100%;">Submit to Warden</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

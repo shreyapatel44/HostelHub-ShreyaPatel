@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}My Profile — HostelHub{% endblock %}
+{% block content %}
+<h1 class="section-title">👤 My Profile</h1>
+
+<div class="card">
+  <div class="grid-2">
+    <div><strong>Name:</strong> {{ current_user.name }}</div>
+    <div><strong>Hostel ID:</strong> {{ current_user.hostel_id }}</div>
+    <div><strong>Role:</strong> {{ current_user.role|capitalize }}</div>
+    <div><strong>Room:</strong> {{ current_user.room_no or '—' }}</div>
+    {% if current_user.role == 'student' %}
+      <div><strong>Reward Points:</strong> {{ current_user.points }}</div>
+    {% endif %}
+    <div><strong>Joined:</strong> {{ current_user.created_at }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h2>My Recent Activity</h2>
+  {% if activity %}
+    {% for a in activity %}
+      <div class="item"><div class="item-info"><h4>{{ a.action }}</h4><p>{{ a.details }} · {{ a.created_at }}</p></div></div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">🕓</span>No activity yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}My Parcel Activity — HostelHub{% endblock %}
+{% block content %}
+<h1 class="section-title">📦 My Parcel Activity</h1>
+
+<div class="card">
+  <h2>Requests I Posted</h2>
+  <p class="section-sub">Parcels you need someone else to receive for you.</p>
+  {% if posted %}
+    {% for r in posted %}
+      <div class="item" style="flex-direction:column;align-items:stretch;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div class="item-info">
+            <h4>{{ r.description }}</h4>
+            <p>{{ r.courier or 'Courier not specified' }} · posted {{ r.created_at }}</p>
+            {% if r.receiver_name %}<p>Receiver: {{ r.receiver_name }} (Room {{ r.receiver_room }})</p>{% endif %}
+          </div>
+          <div class="item-actions">
+            <span class="status status-{{ r.status }}">{{ r.status }}</span>
+            {% if r.status == 'open' %}
+              <form method="POST" action="{{ url_for('parcel_cancel', req_id=r.id) }}">
+                <button class="btn-sm btn-cancel" type="submit">Cancel</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+        {% if r.status == 'accepted' %}
+          <form method="POST" action="{{ url_for('parcel_confirm', req_id=r.id) }}" class="otp-form">
+            <input type="text" name="otp" placeholder="Enter delivery code from {{ r.receiver_name }}" maxlength="4" required>
+            <button class="btn-sm btn-primary-sm" type="submit">Confirm Delivery</button>
+          </form>
+        {% endif %}
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">📭</span>You haven't posted any parcel requests.</div>
+  {% endif %}
+  <a href="{{ url_for('parcel_new') }}" class="btn btn-primary" style="margin-top:10px;display:inline-block;">+ New Request</a>
+</div>
+
+<div class="card">
+  <h2>Parcels I'm Helping With</h2>
+  <p class="section-sub">Requests you accepted for other students.</p>
+  {% if helping %}
+    {% for r in helping %}
+      <div class="item">
+        <div class="item-info">
+          <h4>{{ r.description }}</h4>
+          <p>For {{ r.owner_name }} · Room {{ r.owner_room }}</p>
+          {% if r.status == 'accepted' %}
+            <div class="otp-box">Delivery code to share with {{ r.owner_name }}: <strong>{{ r.otp_code }}</strong></div>
+          {% endif %}
+        </div>
+        <span class="status status-{{ r.status }}">{{ r.status }}</span>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">🤝</span>You haven't accepted any requests yet.</div>
+  {% endif %}
+  <a href="{{ url_for('parcel_list') }}" class="btn btn-outline" style="margin-top:10px;display:inline-block;">Browse Open Requests</a>
+</div>
+{% endblock %}

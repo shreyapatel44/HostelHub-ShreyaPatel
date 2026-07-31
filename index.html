@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}HostelHub — Smart Hostel Management{% endblock %}
+{% block content %}
+
+<section class="hero">
+  <div class="hero-text">
+    <h1>Never miss a parcel.<br>Never wait at the <span>gate</span>.</h1>
+    <p>HostelHub is a mobile-first hostel management platform with two modules:
+       peer-to-peer <strong>Parcel Management</strong> with a points system, and a digital
+       <strong>Hostel Visitor Management</strong> workflow approved by your warden.</p>
+    <div class="hero-cta">
+      <a href="{{ url_for('register') }}" class="btn btn-primary">Get Started Free</a>
+      <a href="{{ url_for('about') }}" class="btn btn-outline">How it works</a>
+    </div>
+  </div>
+  <div class="hero-badge">
+    <h3>Why students like HostelHub</h3>
+    <div class="mini-stat"><span>Missed parcels</span><span>↓ 80%</span></div>
+    <div class="mini-stat"><span>Visitor wait time</span><span>↓ instant</span></div>
+    <div class="mini-stat"><span>Digital activity log</span><span>✔ searchable</span></div>
+  </div>
+</section>
+
+<div class="modules">
+  <div class="module-card">
+    <div class="icon">📦</div>
+    <h3>Parcel Management</h3>
+    <p>Busy in class when your parcel arrives? A nearby student receives it for you — and earns
+       reward points for helping out.</p>
+    <ul>
+      <li>Post a receive-request when you're unavailable</li>
+      <li>Nearby students accept & collect on your behalf</li>
+      <li>Delivery confirmed with a secure code</li>
+      <li>Helpers earn points; points unlock your own requests</li>
+    </ul>
+  </div>
+  <div class="module-card">
+    <div class="icon">🛂</div>
+    <h3>Hostel Visitor Management</h3>
+    <p>Expecting family or a known visitor? Send a digital request — the warden reviews and approves
+       it, no paper register required.</p>
+    <ul>
+      <li>Submit visitor name, relation & expected time</li>
+      <li>Warden reviews on their dashboard</li>
+      <li>Instant approve / decline notification</li>
+      <li>Every visit logged for security & audit</li>
+    </ul>
+  </div>
+</div>
+
+<h2 class="section-title">How Parcel Management works</h2>
+<div class="workflow">
+  <div class="step"><div class="num">1</div>Parcel arrives for a busy student</div>
+  <div class="step"><div class="num">2</div>They request a nearby available student</div>
+  <div class="step"><div class="num">3</div>Helper accepts & collects the parcel</div>
+  <div class="step"><div class="num">4</div>Helper hands it over & confirms with a code</div>
+  <div class="step"><div class="num">5</div>Helper earns reward points</div>
+</div>
+
+<h2 class="section-title">How Visitor Management works</h2>
+<div class="workflow">
+  <div class="step"><div class="num">1</div>Student submits visitor request</div>
+  <div class="step"><div class="num">2</div>Request lands on warden's dashboard</div>
+  <div class="step"><div class="num">3</div>Warden reviews visitor details</div>
+  <div class="step"><div class="num">4</div>Warden approves or declines</div>
+  <div class="step"><div class="num">5</div>Student & gate notified instantly</div>
+</div>
+
+<div class="card" style="text-align:center;margin-top:40px;">
+  <h2>Ready to try HostelHub?</h2>
+  <p class="section-sub">Create a free student or warden account in under a minute.</p>
+  <a href="{{ url_for('register') }}" class="btn btn-primary">Create your account</a>
+</div>
+
+{% endblock %}

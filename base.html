@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}HostelHub{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-container">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-icon">🏠</span> Host<span class="accent">el</span>Hub
+    </a>
+
+    <nav class="nav-links">
+      {% if current_user %}
+        {% if current_user.role == 'student' %}
+          <a href="{{ url_for('dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('parcel_list') }}">Parcels</a>
+          <a href="{{ url_for('visitor_list') }}">Visitors</a>
+        {% else %}
+          <a href="{{ url_for('warden_dashboard') }}">Warden Panel</a>
+          <a href="{{ url_for('warden_activity') }}">Activity Log</a>
+        {% endif %}
+        <a href="{{ url_for('notifications_page') }}" class="bell">
+          🔔{% if unread_count > 0 %}<span class="badge">{{ unread_count }}</span>{% endif %}
+        </a>
+        <a href="{{ url_for('profile') }}">{{ current_user.name.split(' ')[0] }}
+          {% if current_user.role == 'student' %}<span class="pts-chip">{{ current_user.points }} pts</span>{% endif %}
+        </a>
+        <a href="{{ url_for('logout') }}" class="btn-ghost">Logout</a>
+      {% else %}
+        <a href="{{ url_for('about') }}">About</a>
+        <a href="{{ url_for('login') }}">Login</a>
+        <a href="{{ url_for('register') }}" class="btn-solid">Get Started</a>
+      {% endif %}
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash-wrap">
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <p>HostelHub &copy; 2026 — Smart Hostel Management System | Parcel Management + Visitor Management</p>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}About — HostelHub{% endblock %}
+{% block content %}
+<h2 class="section-title">The Problem</h2>
+<div class="card">
+  <ul style="display:flex;flex-direction:column;gap:10px;">
+    <li>📦 Students often miss important parcels because they're away in class or busy with other commitments.</li>
+    <li>🛂 Hostel visitor entry is usually handled manually — visitors wait while the warden verifies and approves on paper.</li>
+    <li>🗂️ There's no digital record of who received a parcel for someone, or who visited whom and when.</li>
+  </ul>
+</div>
+
+<h2 class="section-title">Our Solution</h2>
+<div class="card">
+  <p style="color:var(--muted);margin-bottom:14px;">
+    HostelHub is a mobile-first hostel management app built around two core modules that run on
+    one shared platform with notifications, a request-approval workflow, and a digital activity log.
+  </p>
+  <div class="grid-2">
+    <div>
+      <h3>📦 Parcel Management</h3>
+      <p style="color:var(--muted);font-size:14px;">Peer students receive each other's parcels when the owner
+        is unavailable, and earn points for doing so.</p>
+    </div>
+    <div>
+      <h3>🛂 Visitor Management</h3>
+      <p style="color:var(--muted);font-size:14px;">Students raise a digital request to the warden for approval
+        before a family member or known visitor is let in.</p>
+    </div>
+  </div>
+</div>
+
+<h2 class="section-title">Who it's for</h2>
+<div class="card">
+  <p style="color:var(--muted);">Target users: hostel students, and hostel wardens / administrative staff.</p>
+</div>
+
+<div class="card" style="text-align:center;">
+  <a href="{{ url_for('register') }}" class="btn btn-primary">Join HostelHub</a>
+</div>
+{% endblock %}

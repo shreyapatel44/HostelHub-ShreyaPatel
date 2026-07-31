@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Parcel Requests — HostelHub{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;">
+  <div>
+    <h1 class="section-title" style="margin:0;">📦 Open Parcel Requests</h1>
+    <p class="section-sub">Accept a request to help a fellow student and earn points.</p>
+  </div>
+  <div style="display:flex;gap:10px;">
+    <a href="{{ url_for('my_requests') }}" class="btn btn-outline">My Requests</a>
+    <a href="{{ url_for('parcel_new') }}" class="btn btn-primary">+ New Request</a>
+  </div>
+</div>
+
+<div class="card" style="margin-top:20px;">
+  {% if open_requests %}
+    {% for r in open_requests %}
+      <div class="item">
+        <div class="item-info">
+          <h4>{{ r.description }}</h4>
+          <p>{{ r.owner_name }} · Room {{ r.owner_room }} · {{ r.courier or 'Courier not specified' }} · posted {{ r.created_at }}</p>
+        </div>
+        <form method="POST" action="{{ url_for('parcel_accept', req_id=r.id) }}">
+          <button class="btn-sm btn-accept" type="submit">Accept &amp; Earn Points</button>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">📭</span>No open parcel requests right now. Check back later!</div>
+  {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Register — HostelHub{% endblock %}
+{% block content %}
+<div class="container-narrow">
+  <div class="auth-box">
+    <h2>Create your account</h2>
+    <p class="sub">Join HostelHub to manage parcels and visitor requests.</p>
+
+    <form method="POST" action="{{ url_for('register') }}">
+      <div class="role-toggle">
+        <label><input type="radio" name="role" value="student" checked onclick="this.parentElement.querySelector('span').style.color='var(--primary)'"><span>🎓 Student</span></label>
+        <label><input type="radio" name="role" value="warden"><span>🧑‍💼 Warden</span></label>
+      </div>
+
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="e.g. Shreya Patel" required>
+      </div>
+      <div class="form-group">
+        <label>Hostel ID</label>
+        <input type="text" name="hostel_id" placeholder="e.g. 25BSA10112" required>
+      </div>
+      <div class="form-group">
+        <label>Room No. (students)</label>
+        <input type="text" name="room_no" placeholder="e.g. B-204">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Choose a password" required minlength="4">
+      </div>
+
+      <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+    </form>
+
+    <div class="auth-switch">Already have an account? <a href="{{ url_for('login') }}">Log in</a></div>
+  </div>
+</div>
+{% endblock %}

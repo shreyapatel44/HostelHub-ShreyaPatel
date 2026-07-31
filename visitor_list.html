@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My Visitor Requests — HostelHub{% endblock %}
+{% block content %}
+<div style="display:flex;justify-content:space-between;align-items:center;">
+  <div>
+    <h1 class="section-title" style="margin:0;">🛂 My Visitor Requests</h1>
+    <p class="section-sub">Track approval status for your visitor requests.</p>
+  </div>
+  <a href="{{ url_for('visitor_new') }}" class="btn btn-primary">+ New Request</a>
+</div>
+
+<div class="card" style="margin-top:20px;">
+  {% if requests %}
+    {% for v in requests %}
+      <div class="item">
+        <div class="item-info">
+          <h4>{{ v.visitor_name }} — {{ v.relation }}</h4>
+          <p>Expected: {{ v.expected_time }}{% if v.purpose %} · {{ v.purpose }}{% endif %}</p>
+          <p>Submitted {{ v.created_at }}</p>
+        </div>
+        <span class="status status-{{ v.status }}">{{ v.status }}</span>
+      </div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">🚪</span>No visitor requests yet.</div>
+  {% endif %}
+</div>
+{% endblock %}

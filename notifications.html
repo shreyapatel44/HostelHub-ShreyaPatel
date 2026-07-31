@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Notifications — HostelHub{% endblock %}
+{% block content %}
+<h1 class="section-title">🔔 Notifications</h1>
+<div class="card">
+  {% if notes %}
+    {% for n in notes %}
+      <div class="item"><div class="item-info"><p>{{ n.message }}</p><p style="margin-top:4px;">{{ n.created_at }}</p></div></div>
+    {% endfor %}
+  {% else %}
+    <div class="empty-state"><span class="emoji">🔕</span>No notifications yet.</div>
+  {% endif %}
+</div>
+{% endblock %}
